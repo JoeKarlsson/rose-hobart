@@ -9,7 +9,10 @@ const html = readdirSync(dist)
 	.map((f) => readFileSync(new URL(f, dist), 'utf8'))
 	.join('\n');
 const urls = [...new Set([...html.matchAll(/(?:href|src|srcset|poster)="([^"]+)"/g)].flatMap((m) => m[1].split(', ').map((u) => u.split(' ')[0])))];
-const SHARE_INTENTS = /bsky\.app\/intent|threads\.net\/intent|linkedin\.com\/sharing|reddit\.com\/submit|ycombinator\.com\/submitlink|x\.com\/intent/;
+// Wikimedia answers 429 to unidentified clients from CI runners; its robot policy asks bots
+// for a User-Agent that names the tool and a contact (meta.wikimedia.org/wiki/User-Agent_policy).
+const LINK_CHECK_USER_AGENT = 'rose-hobart-link-check/1.0 (+https://rosehobart.joekarlsson.com)';
+const SHARE_INTENTS =/bsky\.app\/intent|threads\.net\/intent|linkedin\.com\/sharing|reddit\.com\/submit|ycombinator\.com\/submitlink|x\.com\/intent/;
 
 test.describe('links', () => {
 	test('every internal link and asset loads', async ({ request }) => {
@@ -26,7 +29,7 @@ test.describe('links', () => {
 		const external = urls.filter((u) => u.startsWith('https://') && !SHARE_INTENTS.test(u) && !u.includes('rosehobart.joekarlsson.com'));
 		const broken: string[] = [];
 		for (const url of external) {
-			const response = await request.get(url, { timeout: 20_000, maxRedirects: 5 }).catch((error: Error) => error);
+			const response = await request.get(url, { timeout: 20_000, maxRedirects: 5, headers: { 'User-Agent': LINK_CHECK_USER_AGENT } }).catch((error: Error) => error);
 			if (response instanceof Error) broken.push(`${url}: ${response.message.split('\n')[0]}`);
 			else if (response.status() >= 400) broken.push(`${url}: ${response.status()}`);
 		}
