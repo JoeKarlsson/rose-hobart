@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "lint:comments": "sh tools/check-comments.sh",
     "test": "vitest run src",
     "test:e2e": "playwright test",
     "test:visual": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.65.1-noble sh -c 'npm ci --ignore-scripts && npx playwright test visual \"$@\"' sh",

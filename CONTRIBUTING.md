@@ -20,7 +20,7 @@ This project welcomes any kind of contribution! Here are a few suggestions:
 
 ## Before you open a pull request
 
-Run `npm test` and `npx playwright test`. CI runs both on every pull request.
+Run `npm run lint:comments`, `npm test` and `npx playwright test`. CI runs all three on every pull request. The comment check fails on excuse comments ("for now", "placeholder", a TODO with no issue): finish the code, or open an issue and write `TODO(#N)`.
 
 ## Project Governance
 
