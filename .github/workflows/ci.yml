@@ -61,3 +61,10 @@ jobs:
         run: npm run deploy -- --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Pages publishes the gh-pages push on its own; IndexNow (Bing and others)
+      # recrawls the sitemap whenever that lands
+      - name: Send the sitemap to IndexNow
+        uses: JoeKarlsson/.github/indexnow/submit@7efbc74c5aad78d4eb293b6f3d3f9f8bacd05e30
+        with:
+          host: rosehobart.joekarlsson.com
+          key: 601a918663d9dedcd1e3d60119a30c55
