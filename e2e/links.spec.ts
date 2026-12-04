@@ -26,7 +26,7 @@ test.describe('links', () => {
 
 	test('every external link answers', async ({ request }) => {
 		test.setTimeout(120_000);
-		const external = urls.filter((u) => u.startsWith('https://') && !SHARE_INTENTS.test(u) && !u.includes('rosehobart.joekarlsson.com'));
+		const external = urls.filter((u) => u.startsWith('https://') && !SHARE_INTENTS.test(u) && new URL(u).hostname !== 'rosehobart.joekarlsson.com');
 		const broken: string[] = [];
 		for (const url of external) {
 			const response = await request.get(url, { timeout: 20_000, maxRedirects: 5, headers: { 'User-Agent': LINK_CHECK_USER_AGENT } }).catch((error: Error) => error);
