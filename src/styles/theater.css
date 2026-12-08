@@ -530,11 +530,12 @@ html.immersive .stage.is-idle .transport {
 		box-shadow: inset 0 0 0 1px var(--color-ink);
 	}
 
-	.swatch-custom.is-active {
-		outline-offset: 0;
-	}
-
 	.swatch-custom:focus-visible {
 		outline-offset: 1px;
+	}
+
+	/* After the focus rule, so an active, focused swatch keeps the active ring as on desktop */
+	.swatch-custom.is-active {
+		outline-offset: 0;
 	}
 }
