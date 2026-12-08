@@ -340,6 +340,35 @@ input[type='radio'] {
 	padding: 0;
 }
 
+/* Touch screens: a 44 px tap target without redrawing the control, so desktop is unchanged */
+@media (pointer: coarse) {
+	.share ul {
+		row-gap: var(--space-3);
+	}
+
+	.share a,
+	.link-button {
+		position: relative;
+	}
+
+	.share a::before,
+	.link-button::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: max(100%, 44px);
+		height: max(100%, 44px);
+		transform: translate(-50%, -50%);
+	}
+
+	/* The track stays centred in the taller box; the negative margin keeps the layout */
+	input[type='range'] {
+		min-height: 44px;
+		margin-block: -6px;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
