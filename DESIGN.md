@@ -65,22 +65,30 @@ Spacing scale (`base.css`): `--space-1 .25rem`, `--space-2 .5rem`, `--space-3 1r
 
 - **Header and footer:** max 1280 px, centered, gold double rule under the header and over the footer (`base.css`).
 - **Film page:** max 1440 px (`.theater-page` in `theater.css`). The screen keeps the film's ratio, `--screen-ratio: 496 / 360`, with a 12 px velvet tab on each side on phones.
-- **Three stage layouts** (`theater.css`):
-  - **Default, 960 px and up:** the screen sticks in view on the left; the booth is a 400 px column on the right (`--booth-width`) that scrolls on its own, so every slider can be watched as it moves. The screen is sized so the play bar shows on first load.
-  - **Theater (`html.theater`, 960 px and up):** the film spreads across the page on black, edge to edge, and the booth moves below it, max 720 px.
-  - **Full screen (`html.immersive`):** the film fills the display at its ratio above the transport bar; header, footer and booth are hidden; the booth opens as a drawer from the right, `min(440px, 100%)` wide.
-- **Phones (under 960 px):** the screen sticks to the top, capped at 42dvh tall, and the booth scrolls under it. The Theater button is hidden (phones already get that layout). Safe-area insets are respected on all four sides.
-- **At 2560 px:** the film page stops at 1440 px and the header at 1280 px, centered on the house color; in theater mode the film's width is limited by the window's height.
+- **Stage:** the screen, its transport bar and the booth of controls, in one of three layouts (see Responsive behavior).
 - **Statements page:** a single 65ch column (`.prose`).
 
-## 5. Shapes and depth
+## 5. Responsive behavior
+
+One breakpoint, 960 px, set in `src/styles/theater.css:348` (`max-width: 959px`) and `:361` (`min-width: 960px`). There are no container queries and no JS width checks.
+
+- **Under 960 px (phones, tablets):** one column. The screen sticks to the top, capped at 42dvh tall (`max-width: min(100%, calc(42dvh * 496 / 360))`, `theater.css:350`), and the booth scrolls under it. The Theater button is hidden, since this already is that layout. The header (`base.css:151`) is a wrapping flex row, so the nav drops under the marquee title when it runs out of room; it never becomes a menu. Button rows, tabs, swatches and share links all `flex-wrap`.
+- **960 px and up, default:** the screen sticks in view on the left; the booth is a 400 px column on the right (`--booth-width`, `theater.css:16`) that scrolls on its own, so every slider can be watched as it moves. The screen width is the smaller of what fits the window height with the play bar showing and what fits beside the booth (`theater.css:375`).
+- **960 px and up, theater (`html.theater`):** the film spreads across the page on black, edge to edge, sized by the window height (`min(calc((100dvh - 17rem) * 496 / 360), 100vw)`); the booth moves below it, max 720 px.
+- **Full screen (`html.immersive`, any width, `theater.css:418`):** the film fills the display at its ratio above the transport bar, letterboxed on the screen black; header, footer and booth are hidden; the booth opens as a drawer from the right, `min(440px, 100%)` wide. The page itself stops scrolling (`overflow: hidden`).
+- **Phone (390 px) and 320 px:** checked headless at both widths on the film page and the Statements page (2026-12-08): nothing scrolls sideways. At 320 px the screen is still capped by the 42dvh rule and the sliders fill the column.
+- **Wide (2560 px):** the film page stops at 1440 px (`.theater-page`, `theater.css:9`) and the header and footer at 1280 px (`base.css:160`, `:215`), centered on the house color. In theater mode the film's width is limited by the window's height. No sideways scroll at 1440 or 2560 px.
+- **Touch:** no `(hover: hover)` or `(pointer: coarse)` rules; hover styles apply everywhere. `.button`, the booth tabs, the transport selects and the record select are 44 px tall (`base.css:272`, `theater.css:150`, `:299`). Below 44 px: `.button.small` (16/24 fps, the ‹ › record steppers) at 40 px (`theater.css:197`), gel swatches at 40 × 40 (`theater.css:239`), sliders at 32 px tall (`base.css:295`), and footer share links at 34 px tall (24 px min-height plus padding, `base.css:246`). All meet WCAG's 24 px minimum.
+- **Canvas scaling:** the WebGL canvas is sized by a `ResizeObserver` on its own box, using `devicePixelContentBoxSize` when the browser has it, with the device pixel ratio capped at 2 (`MAX_PIXEL_RATIO`, `src/theater/stage.ts:28`, `:132`). The screen box keeps the film's 496 / 360 ratio with `aspect-ratio` (`theater.css:72`), so the film is never stretched.
+
+## 6. Shapes and depth
 
 - **Radius:** `--radius: 3px` on buttons, selects and swatches (`base.css`). Everything else is square.
 - **Rule:** `--rule: 4px double var(--color-gold)`, the one ornament: under the header, over the footer, around the screen, under the tab row, around the dialog, on the full-screen drawer's left edge.
 - **Borders:** 1 px gold on buttons and the record select; 1 px ink on gel swatches; 4 px gold left border on the status note.
 - **Shadows:** none. Nothing glows.
 
-## 6. Components
+## 7. Components
 
 ### Buttons
 
@@ -123,7 +131,7 @@ Spacing scale (`base.css`): `--space-1 .25rem`, `--space-2 .5rem`, `--space-3 1r
 | Status note | Booth fill, 4 px gold left border, 1rem text (for example the reduced-motion notice) | `.note[role='status']` |
 | Keyboard shortcuts dialog | House fill, gold double rule, max 28rem, keys in gold on a two-column list, `#000c` backdrop | `dialog` in `theater.css` |
 
-## 7. Motion
+## 8. Motion
 
 | What | Duration | Easing | Source |
 |---|---|---|---|
@@ -135,7 +143,7 @@ Safety limits on the film effects (WCAG 2.3.1, `README.md`, `effects.ts`): flick
 
 Reduced motion (`prefers-reduced-motion: reduce`): every CSS transition and animation is off (`base.css`), and presets start with the motion effects (grain, flicker, weave, dust, tears, blocks) switched off, with a note saying so and that the sliders can turn them up (`applyPreset` in `effects.ts`, `stage.ts`). Nothing else animates on the page.
 
-## 8. Do's and don'ts
+## 9. Do's and don'ts
 
 There is no `DECISIONS.md`; these come from the code's own comments.
 
@@ -148,17 +156,18 @@ There is no `DECISIONS.md`; these come from the code's own comments.
 - **Do** keep the film in view while the sliders move: the booth scrolls, the screen sticks (`theater.css`).
 - **Don't** add inline styles or third-party assets: the CSP allows only this site's styles, fonts and media, plus Plausible (`Base.astro`).
 
-## 9. Example prompts
+## 10. Example prompts
 
 1. "Add a 'Sepia' gel to the Rose Hobart booth: one entry in `GELS` in `src/theater/effects.ts` with a hex picked like the Roscolux swatches (around `#a0662b`); the swatch is the same 40×40 button with a 1 px `#f1e8d4` border and 3 px radius, gold 3 px outline when selected. Don't touch page colors."
 2. "Add a 'Credits' section to the Statements page: a Limelight `h2` in gold `#dcb75e` at 1.375rem, Jost 1.125rem body at line height 1.6 inside the 65ch `.prose` column, links gold and underlined that turn `#f1e8d4` on hover."
 3. "Add a 'Loop' button to the transport bar: a `.button` (booth `#17120d` fill, 1 px gold border, 3 px radius, 44 px tall) that toggles `aria-pressed`, turning gold with `#0b0907` text when on; it must wrap with the other transport buttons on a phone."
 
-## 10. Known gaps
+## 11. Known gaps
 
 - No `DECISIONS.md`, so there are no dated verdicts; the don'ts above are the code's own rules.
 - Pressed (`:active`) and disabled states are not styled for buttons, selects or sliders.
 - Hover is not styled on the booth tabs, gel swatches or the record select.
 - `.byline` on the Statements page has no style of its own (it renders as a plain paragraph).
 - Line heights other than body (1.6), headings (1.15) and the marquee (1) are inherited, not set.
+- Gel swatches, `.button.small`, sliders and the footer share links are under the 44 px tap target (40, 40, 32 and 34 px tall); the share link "X" is 9 px wide.
 - The curtain draw is the one decorative animation; its 1.4 s duration is longer than the site's other motion and has no recorded verdict.
