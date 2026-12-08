@@ -97,7 +97,7 @@ Spacing scale (`base.css`): `--space-1 .25rem`, `--space-2 .5rem`, `--space-3 1r
 | Variant | Rest | Hover | Pressed | Keyboard focus | Disabled |
 |---|---|---|---|---|---|
 | Inline link | Gold, underlined (0.2em offset) | Ink | not styled | 3 px gold ring | n/a |
-| Header nav | Ink, no underline | not styled (the nav's ink color outranks `a:hover`) | not styled | Ring | n/a |
+| Header nav | Ink, no underline | Gold (the site's gold/ink link swap, reversed because nav rests in ink) | not styled | Ring | n/a |
 | Header nav, current page | Gold, underlined | Unchanged | | Ring | |
 | Marquee (home link) | Gold Limelight caps, ink credit line | not styled | not styled | Ring | n/a |
 | Skip link | Off screen | | | Drops in at top left: gold fill, `--color-on-gold` text | |
@@ -158,7 +158,7 @@ There is no `DECISIONS.md`; these come from the code's own comments.
 
 - No `DECISIONS.md`, so there are no dated verdicts; the don'ts above are the code's own rules.
 - Pressed (`:active`) and disabled states are not styled for buttons, selects or sliders.
-- Hover is not styled on the header nav, booth tabs, gel swatches or the record select.
+- Hover is not styled on the booth tabs, gel swatches or the record select.
 - `.byline` on the Statements page has no style of its own (it renders as a plain paragraph).
 - Line heights other than body (1.6), headings (1.15) and the marquee (1) are inherited, not set.
 - The curtain draw is the one decorative animation; its 1.4 s duration is longer than the site's other motion and has no recorded verdict.

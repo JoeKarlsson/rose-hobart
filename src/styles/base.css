@@ -198,6 +198,11 @@ img {
 	text-decoration: none;
 }
 
+/* The site's link hover is a gold/ink swap; nav links rest in ink, so they swap to gold */
+.site-header nav a:hover {
+	color: var(--color-gold);
+}
+
 .site-header nav a[aria-current='page'] {
 	color: var(--color-gold);
 	text-decoration: underline;
