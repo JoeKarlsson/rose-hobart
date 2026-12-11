@@ -27,7 +27,8 @@ export default defineConfig({
 		// --ignore-lock keeps it in the foreground: Astro 7 backgrounds the server when it detects a coding agent
 		command: `npm run build && npx astro preview --port ${port} --ignore-lock`,
 		url: `http://localhost:${port}`,
-		reuseExistingServer: !process.env.CI,
+		// Each worktree serves its own build: reusing a server already on the port would test another checkout.
+		reuseExistingServer: false,
 		timeout: 120_000,
 	},
 });
