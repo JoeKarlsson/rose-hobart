@@ -16,11 +16,11 @@
     "deploy": "astro build && gh-pages -d dist --nojekyll --dotfiles"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@vitest/coverage-v8": "^5.1.2",
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "gh-pages": "^6.3.0",
     "vitest": "5.1.2"
   },
